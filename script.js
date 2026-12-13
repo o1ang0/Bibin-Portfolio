@@ -174,3 +174,64 @@ if (themeToggle) {
     updateThemeButton(nextTheme);
   });
 }
+
+// Contact form: submit in the background and keep visitors on this page.
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  const formStatus = document.getElementById('formStatus');
+  const formSubmitButton = contactForm.querySelector('.form-submit');
+  const originalButtonContent = formSubmitButton ? formSubmitButton.innerHTML : '';
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (formSubmitButton) {
+      formSubmitButton.disabled = true;
+      formSubmitButton.textContent = 'Sending...';
+    }
+
+    if (formStatus) {
+      formStatus.textContent = '';
+      formStatus.classList.remove('success', 'error');
+    }
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (_) {
+        throw new Error('The form service returned an unexpected response.');
+      }
+
+      const submissionSucceeded = response.ok &&
+        (result.success === true || result.success === 'true');
+
+      if (!submissionSucceeded) {
+        throw new Error(result.message || 'Your message could not be sent. Please try again.');
+      }
+
+      contactForm.reset();
+      if (formStatus) {
+        formStatus.textContent = '✓ Form submitted successfully! Thank you for contacting me. Benedict will contact you soon.';
+        formStatus.classList.add('success');
+      }
+    } catch (error) {
+      if (formStatus) {
+        formStatus.textContent = error.message || 'Something went wrong. Please try again.';
+        formStatus.classList.add('error');
+      }
+    } finally {
+      if (formSubmitButton) {
+        formSubmitButton.disabled = false;
+        formSubmitButton.innerHTML = originalButtonContent;
+      }
+    }
+  });
+}
