@@ -175,20 +175,22 @@ if (themeToggle) {
   });
 }
 
-// Contact form: submit in the background and keep visitors on this page.
+// Web3Forms contact form: send in the background without leaving the portfolio.
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
   const formStatus = document.getElementById('formStatus');
-  const formSubmitButton = contactForm.querySelector('.form-submit');
-  const originalButtonContent = formSubmitButton ? formSubmitButton.innerHTML : '';
+  const submitButton = contactForm.querySelector('.form-submit');
+  const originalButtonContent = submitButton ? submitButton.innerHTML : '';
 
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    if (formSubmitButton) {
-      formSubmitButton.disabled = true;
-      formSubmitButton.textContent = 'Sending...';
+    if (!contactForm.reportValidity()) return;
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
     }
 
     if (formStatus) {
@@ -197,29 +199,21 @@ if (contactForm) {
     }
 
     try {
-      const response = await fetch(contactForm.action, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: new FormData(contactForm),
         headers: { 'Accept': 'application/json' }
       });
 
-      let result = {};
-      try {
-        result = await response.json();
-      } catch (_) {
-        throw new Error('The form service returned an unexpected response.');
-      }
+      const result = await response.json();
 
-      const submissionSucceeded = response.ok &&
-        (result.success === true || result.success === 'true');
-
-      if (!submissionSucceeded) {
+      if (!response.ok || result.success !== true) {
         throw new Error(result.message || 'Your message could not be sent. Please try again.');
       }
 
       contactForm.reset();
       if (formStatus) {
-        formStatus.textContent = '✓ Form submitted successfully! Thank you for contacting me. Benedict will contact you soon.';
+        formStatus.textContent = '✓ Form submitted successfully! Thank you for contacting me. Benadict will contact you soon.';
         formStatus.classList.add('success');
       }
     } catch (error) {
@@ -228,9 +222,9 @@ if (contactForm) {
         formStatus.classList.add('error');
       }
     } finally {
-      if (formSubmitButton) {
-        formSubmitButton.disabled = false;
-        formSubmitButton.innerHTML = originalButtonContent;
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonContent;
       }
     }
   });
