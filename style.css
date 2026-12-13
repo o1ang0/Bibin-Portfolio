@@ -2374,3 +2374,32 @@ html[data-theme="light"] .cursor-glow { background: radial-gradient(circle,rgba(
 .contact-form input::placeholder,
 .contact-form textarea::placeholder { color: #858796; }
 .contact-form .form-submit { min-width: 165px; justify-content: center; }
+
+
+/* Web3Forms submission feedback */
+.form-status {
+  min-height: 0;
+  margin-top: 14px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.form-status.success,
+.form-status.error {
+  padding: 13px 15px;
+}
+.form-status.success {
+  color: #9be3c3;
+  border: 1px solid rgba(67, 190, 137, .35);
+  background: rgba(24, 135, 91, .12);
+}
+.form-status.error {
+  color: #ffaaaa;
+  border: 1px solid rgba(255, 100, 100, .35);
+  background: rgba(160, 40, 40, .12);
+}
+.form-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
