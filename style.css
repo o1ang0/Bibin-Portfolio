@@ -2307,3 +2307,33 @@ html[data-theme="light"] .cursor-glow { background: radial-gradient(circle,rgba(
 }
 
 
+
+
+/* Contact form submission feedback */
+.form-status {
+  display: none;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.form-status.success,
+.form-status.error {
+  display: block;
+}
+.form-status.success {
+  color: #8ce6b0;
+  border: 1px solid rgba(92, 210, 143, .3);
+  background: rgba(36, 155, 91, .10);
+}
+.form-status.error {
+  color: #ffaaaa;
+  border: 1px solid rgba(255, 110, 110, .3);
+  background: rgba(180, 45, 45, .10);
+}
+.form-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
