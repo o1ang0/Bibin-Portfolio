@@ -2337,3 +2337,40 @@ html[data-theme="light"] .cursor-glow { background: radial-gradient(circle,rgba(
   cursor: wait;
   transform: none;
 }
+
+
+/* Updated contact form: simple stacked fields to match the supplied reference */
+.contact-form {
+  width: min(720px, 100%);
+  padding: clamp(24px, 4vw, 36px);
+}
+.contact-form label {
+  display: block;
+  margin: 0 0 17px;
+  color: #d9d7e4;
+  font-size: 13px;
+  font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 9px;
+  padding: 14px 15px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px;
+  background: #171922;
+  color: #f4f2fb;
+  font: 400 14px var(--font);
+}
+.contact-form textarea { min-height: 130px; resize: vertical; }
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(166,139,255,.8);
+  box-shadow: 0 0 0 3px rgba(166,139,255,.10);
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: #858796; }
+.contact-form .form-submit { min-width: 165px; justify-content: center; }
